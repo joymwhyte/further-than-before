@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultra Books | further than before</title>
+  <style>
+    :root {
+      --sage: #738670;
+      --sage-deep: #5f7360;
+      --pale: #dfe9dc;
+      --bronze: #5a4426;
+      --white: #ffffff;
+      --font: 'Century Gothic', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--sage);
+      color: var(--bronze);
+      line-height: 1.6;
+    }
+    .edge { height: 12px; background: var(--white); }
+    header {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 300;
+      color: var(--pale);
+      letter-spacing: 0.02em;
+    }
+    header p {
+      max-width: 38rem;
+      margin: 1rem auto 0;
+      color: var(--pale);
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 3rem;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.75rem;
+      background: var(--sage-deep);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .filters label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pale);
+      margin-bottom: 0.35rem;
+    }
+    .filters input,
+    .filters select {
+      width: 100%;
+      font: inherit;
+      padding: 0.6rem 0.75rem;
+      border: 2px solid var(--pale);
+      background: var(--white);
+      color: var(--bronze);
+    }
+    .filter-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--pale);
+      font-size: 0.9rem;
+    }
+    .filter-actions button {
+      font: inherit;
+      padding: 0.55rem 1.25rem;
+      background: var(--bronze);
+      color: var(--white);
+      border: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .filter-actions button:hover { background: #4a3720; }
+
+    .count {
+      color: var(--pale);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .book {
+      background: var(--pale);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .book .byline {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .book h3 {
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.5rem 0 0.7rem;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--white);
+      padding: 0.15rem 0.6rem;
+      font-size: 0.78rem;
+    }
+    .book a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      font-weight: 700;
+    }
+
+    .book { display: grid; grid-template-columns: 110px 1fr; gap: 1.25rem; align-items: start; }
+    .cover { width: 110px; height: 160px; object-fit: cover; background: var(--sage); }
+    .cover-placeholder {
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 0.5rem; font-size: 0.75rem;
+      color: var(--pale); letter-spacing: 0.05em;
+    }
+    .links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+    .group { margin-bottom: 2.5rem; }
+    .group h2 {
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pale);
+      margin: 0 0 1rem;
+    }
+    .synopsis { font-size: 0.92rem; margin-bottom: 0.7rem; }
+
+    .empty {
+      background: var(--pale);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .note {
+      background: var(--sage-deep);
+      color: var(--pale);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: var(--pale);
+      font-size: 0.85rem;
+    }
+    .edge-bottom { height: 12px; background: var(--white); }
+
+    @media (max-width: 640px) {
+      .filters { grid-template-columns: 1fr; }
+      .book { grid-template-columns: 1fr; }
+      .cover { width: 100%; height: auto; max-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edge"></div>
+
+  <header>
+    <h1>Ultra books</h1>
+    <p>Training manuals, histories, memoirs, guides and atlases for ultra runners. Filter by category or search by title and author.</p>
+  </header>
+
+  <main>
+
+    <div class="filters">
+      <div>
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Title or author">
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="">All categories</option>
+          <option value="Training manuals">Training manuals</option>
+          <option value="Histories of ultra running">Histories of ultra running</option>
+          <option value="Memoirs and biographies">Memoirs and biographies</option>
+          <option value="Worldwide running challenges">Worldwide running challenges</option>
+          <option value="Running Guides (Maps and Atlases)">Running Guides (Maps and Atlases)</option>
+          <option value="Nutrition guides">Nutrition guides</option>
+          <option value="Photography books">Photography books</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <span id="resultCount"></span>
+        <button type="button" id="clear">Clear filters</button>
+      </div>
+    </div>
+
+    <div id="results"></div>
+
+    <div class="note">
+      Book details come from Amazon UK and publisher listings and may change. Some synopses are based on listing descriptions and should be checked against the publisher page. Amazon and Bookshop.org links are search links until product links and affiliate IDs are added. Cover images are placeholders until they're sourced with permission.
+    </div>
+
+  </main>
+
+  <footer>
+    <p>further than before</p>
+  </footer>
+
+  <div class="edge-bottom"></div>
+
+  <script>
+    const CATEGORIES = [
+      "Training manuals",
+      "Histories of ultra running",
+      "Memoirs and biographies",
+      "Worldwide running challenges",
+      "Running Guides (Maps and Atlases)",
+      "Nutrition guides",
+      "Photography books"
+    ];
+
+    // Synopses are brief paraphrases. Where noted as "from listing", they're based on the
+    // Amazon or publisher listing description and should be checked against the publisher page.
+    const BOOKS = [
+      {
+        title: "The Power Within",
+        subtitle: "Record-breaking, ultrarunning and fighting for change",
+        author: "Sophie Power",
+        year: 2026,
+        synopsis: "The story of ultra-runner and campaigner Sophie Power, from the 2018 Ultra-Trail du Mont-Blanc photo that went viral to her record-breaking races and her work breaking down barriers for women in sport. She is the founder of SheRACES.",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "Running on Air",
+        subtitle: "From BBC Headlines to Life-Changing Finish Lines",
+        author: "Sophie Raworth",
+        year: 2026,
+        synopsis: "BBC newsreader Sophie Raworth on taking up running at 40, when she thought she was too old to start, and going on to marathons, the Marathon des Sables and ultras. It also looks at running and knee health.",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "Ultra Women",
+        subtitle: "The Trailblazers Defying Sexism in Sport",
+        author: "Emma Wilkinson and Lily Canter",
+        year: 2025,
+        synopsis: "Ultra Women challenges the idea that women's ultra achievements are a recent story, profiling women who have won long-distance races and set records. It draws on research into women in endurance sport and on the barriers women face at events.",
+        categories: ["Histories of ultra running", "Memoirs and biographies"]
+      },
+      {
+        title: "The Path She Runs",
+        subtitle: "A personal history of women's ultrarunning",
+        author: "Jen Benson",
+        year: 2025,
+        synopsis: "A personal history of women's ultrarunning that looks at why women can excel over long distances, and what it takes to run an ultramarathon. (From listing)",
+        categories: ["Histories of ultra running", "Memoirs and biographies"]
+      },
+      {
+        title: "Run or Die",
+        subtitle: "The Inspirational Memoir of the World's Greatest Ultra-Runner",
+        author: "Kilian Jornet",
+        year: 2014,
+        synopsis: "The memoir of ultra and mountain runner Kilian Jornet, covering his running life and the training and races behind it. (From listing)",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "Running Up That Hill",
+        subtitle: "The highs and lows of going that bit further",
+        author: "Vassos Alexander",
+        year: 2019,
+        synopsis: "A memoir about the highs and lows of pushing beyond the marathon into ultra running. (From listing)",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "In It for the Long Run",
+        subtitle: "Breaking records and getting FKT",
+        author: "Damian Hall",
+        year: 2021,
+        synopsis: "Damian Hall on breaking records and chasing Fastest Known Times (FKTs) on long-distance routes. (From listing)",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "The Rise of the Ultra Runners",
+        subtitle: "A Journey to the Edge of Human Endurance",
+        author: "Adharanand Finn",
+        year: 2019,
+        synopsis: "A journey into the world of ultra running and the limits of human endurance, following the people who push furthest. (From listing)",
+        categories: ["Histories of ultra running"]
+      },
+      {
+        title: "Born to Run",
+        subtitle: "The hidden tribe, the ultra-runners, and the greatest race the world has never seen",
+        author: "Christopher McDougall",
+        year: 2010,
+        synopsis: "Follows the Tarahumara of Mexico's Copper Canyons and an ultramarathon race that pits them against elite American ultra runners. (From listing)",
+        categories: ["Histories of ultra running"]
+      },
+      {
+        title: "Ultra: The World Atlas of Ultramarathons",
+        subtitle: "",
+        author: "Jen Benson and Sim Benson",
+        year: 2025,
+        synopsis: "An atlas of ultramarathons around the world, shortlisted for the Charles Tyrwhitt Sports Book Awards 2026. (From listing)",
+        categories: ["Worldwide running challenges"]
+      },
+      {
+        title: "Lonely Planet Epic Runs of the World",
+        subtitle: "200 Thrilling Routes & Trails",
+        author: "Lonely Planet",
+        year: 2025,
+        synopsis: "200 running routes and trails around the world, with travel tips, maps and running stories from athletes. (From listing)",
+        categories: ["Worldwide running challenges"]
+      },
+      {
+        title: "Running Challenges",
+        subtitle: "100 of the best runs in England, Scotland and…",
+        author: "Keri Wallace",
+        year: 2024,
+        synopsis: "A guide to 100 of the best runs in Britain, for runners looking for their next challenge. (Subtitle truncated on listing; check the full title.)",
+        categories: ["Worldwide running challenges"]
+      },
+      {
+        title: "The Ultimate Ultra Running Handbook",
+        subtitle: "For runners looking for their next challenge",
+        author: "Claire Maxted",
+        year: 2024,
+        synopsis: "A practical handbook for runners taking on their next ultra challenge. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Hal Koerner's Field Guide to Ultrarunning",
+        subtitle: "Training for an Ultramarathon and Beyond",
+        author: "Hal Koerner and Adam W. Chase",
+        year: 2023,
+        synopsis: "Training advice for ultramarathons and beyond, from ultra runner Hal Koerner and coach Adam Chase. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "The Art of Ultrarunning",
+        subtitle: "Tried & Tested Strategies for Long-Distance Runners",
+        author: "Ian Sharman and Don Freeman",
+        year: 2026,
+        synopsis: "Tried and tested strategies for long-distance runners, from ultra runner Ian Sharman. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Becoming Durable",
+        subtitle: "The Physiology of Ultra Racing",
+        author: "Dane Halvorsen",
+        year: 2026,
+        synopsis: "The physiology behind ultra racing, for runners who want to understand how their bodies respond to long-distance training. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Run Forever",
+        subtitle: "The secrets to becoming an ageless athlete",
+        author: "Damian Hall and Renee McGregor",
+        year: 2026,
+        synopsis: "Advice on staying strong and running well for life, from Damian Hall and sports dietitian Renee McGregor. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "This Is About Running. This Is Not About Running.",
+        subtitle: "The Essential Book of Running Lessons for Beyond the Start and Finish Line",
+        author: "Chris Bennett",
+        year: 2026,
+        synopsis: "Running lessons for life beyond the start and finish line, from Nike running global head coach Chris Bennett. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "6 Month Ultra Training Planner",
+        subtitle: "",
+        author: "Planner",
+        year: null,
+        synopsis: "A six-month training planner for ultra runners. Full synopsis to be added from the Amazon listing.",
+        amazonUrl: "https://www.amazon.co.uk/dp/B0HN7PXS22",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Fuel for Thought",
+        subtitle: "A Practical Guide to Fuelling for Your Adventures",
+        author: "Renee McGregor",
+        year: 2025,
+        synopsis: "A practical guide to fuelling for adventure sport, drawing on Renee McGregor's own running and her work as a sports dietitian. (From listing)",
+        categories: ["Nutrition guides"]
+      },
+      {
+        title: "More Fuel You",
+        subtitle: "",
+        author: "Renee McGregor",
+        year: 2022,
+        synopsis: "A holistic look at fuelling for sport, covering popular diets such as low-carb, vegan and intermittent fasting, and how to find the approach that suits you. (From listing)",
+        categories: ["Nutrition guides"]
+      },
+      {
+        title: "Fast Fuel: Food for Running Success",
+        subtitle: "Delicious Recipes and Nutrition Plans to Achieve Your Goals",
+        author: "Renee McGregor",
+        year: 2016,
+        synopsis: "Recipes and nutrition plans for runners, written for real people with busy lives. (From listing)",
+        categories: ["Nutrition guides"]
+      },
+      {
+        title: "Training Food",
+        subtitle: "Get the Fuel You Need to Achieve Your Goals Before, During and After Exercise",
+        author: "Renee McGregor",
+        year: 2015,
+        synopsis: "Explains how the choice, portion size and timing of food affect body composition and performance, for athletes across endurance sports. (From listing)",
+        categories: ["Nutrition guides"]
+      },
+      {
+        title: "Fast Fuel: Food for Triathlon Success",
+        subtitle: "",
+        author: "Renee McGregor",
+        year: 2016,
+        synopsis: "Recipes and nutrition plans for triathletes, designed for real people with real lives. (From listing)",
+        categories: ["Nutrition guides"]
+      },
+      {
+        title: "Dirtbag Dreams",
+        subtitle: "A History of Mountain, Ultra and Trail Running",
+        author: "Carl Morris",
+        year: 2025,
+        synopsis: "The history of mountain, ultra and trail running from its Victorian roots to its rise as a mass sport, covering iconic races and the people behind them. (From listing)",
+        categories: ["Histories of ultra running"]
+      },
+      {
+        title: "The Race That Changed Running",
+        subtitle: "The Inside Story of UTMB",
+        author: "Doug Mayer",
+        year: 2023,
+        synopsis: "The story of how the Ultra-Trail du Mont-Blanc grew from a small idea into one of the world's great running events, drawing on interviews with organisers, winners and runners. Preface by Kilian Jornet. (From listing)",
+        categories: ["Histories of ultra running"]
+      },
+      {
+        title: "The Ultra Marathon Bible",
+        subtitle: "Your #1 Beginner's Training Guide to Prepare, Run, and Survive Your First 50k to 100 Mile Race",
+        author: "Samuel Nash",
+        year: null,
+        synopsis: "A beginner's training guide for preparing for, running and getting through a first 50k to 100-mile race. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Training Essentials for Ultrarunning",
+        subtitle: "Second Edition",
+        author: "Jason Koop, Jim Rutberg and Corrine Malcolm",
+        year: null,
+        synopsis: "Coach Jason Koop's evidence-based training methods, built over 20 years of coaching, for first-time ultrarunners, experienced runners and coaches. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Over the Hill",
+        subtitle: "A Guide to Running Your First Ultramarathon for the Over 40s",
+        author: "Jane Davies",
+        year: null,
+        synopsis: "A practical guide to running a first ultramarathon in your 40s and beyond, with contributions from figures in ultrarunning including Damian Hall, Dean Karnazes and Sophie Power. (From listing)",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Did Not Finish",
+        subtitle: "Misadventures in Running, Cycling and Swimming",
+        author: "George Mahood",
+        year: null,
+        synopsis: "The first book in George Mahood's DNF series, a light-hearted account of his family's running, cycling and swimming adventures. (From listing)",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "Do Hard Things",
+        subtitle: "Why We Get Resilience Wrong and the Surprising Science of Real Toughness",
+        author: "Steve Magness",
+        year: 2020,
+        synopsis: "Redefines toughness and resilience using the science of performance and recovery, arguing that real toughness comes from how we train and recover rather than pushing through pain. Synopsis to check against the publisher page.",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Running Your First Ultra",
+        subtitle: "",
+        author: "Krissy Moehl",
+        year: null,
+        synopsis: "A practical guide for runners preparing for their first ultramarathon. Synopsis to check against the publisher page.",
+        amazonUrl: "https://www.amazon.co.uk/dp/1624141420",
+        categories: ["Training manuals"]
+      },
+      {
+        title: "Thirst",
+        subtitle: "2600 Miles to Home",
+        author: "Heather Anderson",
+        year: 2019,
+        synopsis: "Heather 'Anish' Anderson's memoir of her record-breaking 2015 Pacific Crest Trail hike, drawing on journals she kept on the trail. (From listing)",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "Mud, Rocks, Blazes",
+        subtitle: "Letting Go on the Appalachian Trail",
+        author: "Heather Anderson",
+        year: 2021,
+        synopsis: "Heather Anderson's account of her 2015 Appalachian Trail record and what it taught her about letting go. (From listing)",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "Runner",
+        subtitle: "A Short Story About a Long Run",
+        author: "Lizzy Hawker",
+        year: 2015,
+        synopsis: "Lizzy Hawker's memoir, from her first Ultra-Trail du Mont Blanc to a world record-breaking career, with reflections on what drives her to push beyond normal limits. (From listing)",
+        categories: ["Memoirs and biographies"]
+      },
+      {
+        title: "The West Highland Way",
+        subtitle: "",
+        author: "Terry Marsh",
+        year: 2022,
+        synopsis: "A stage-by-stage Cicerone guide to the West Highland Way, with route descriptions and maps. (From listing)",
+        categories: ["Running Guides (Maps and Atlases)"]
+      },
+      {
+        title: "Walking the Pennine Way",
+        subtitle: "",
+        author: "Paddy Dillon",
+        year: null,
+        synopsis: "A Cicerone guide to the Pennine Way, described in 20 stages and typically walked in around three weeks. (From listing)",
+        categories: ["Running Guides (Maps and Atlases)"]
+      },
+      {
+        title: "Walking the Ridgeway National Trail",
+        subtitle: "Avebury to Ivinghoe Beacon",
+        author: "Steve Davison",
+        year: 2026,
+        synopsis: "A Cicerone guide to the 87-mile Ridgeway, with route descriptions and a trek planner covering facilities and accommodation. (From listing)",
+        categories: ["Running Guides (Maps and Atlases)"]
+      },
+      {
+        title: "The South Downs Way",
+        subtitle: "",
+        author: "Kev Reynolds",
+        year: 2014,
+        synopsis: "A Cicerone guide to the South Downs Way National Trail. (From listing)",
+        categories: ["Running Guides (Maps and Atlases)"]
+      },
+      {
+        title: "Walking the North Downs Way",
+        subtitle: "National Trail from Farnham to Dover",
+        author: "Kev Reynolds",
+        year: 2024,
+        synopsis: "A Cicerone guide to the 208km North Downs Way, with stage descriptions and a separate 1:25,000 OS map booklet. (From listing)",
+        categories: ["Running Guides (Maps and Atlases)"]
+      },
+      {
+        title: "Hadrian's Wall Path",
+        subtitle: "",
+        author: "Mark Richards",
+        year: 2010,
+        synopsis: "A Cicerone guide to the Hadrian's Wall Path National Trail, with a separate map booklet. (From listing)",
+        categories: ["Running Guides (Maps and Atlases)"]
+      }
+    ];
+
+    const searchEl = document.getElementById("search");
+    const categoryEl = document.getElementById("category");
+    const resultsEl = document.getElementById("results");
+    const countEl = document.getElementById("resultCount");
+
+    function amazonLink(book) {
+      if (book.amazonUrl) return book.amazonUrl;
+      return "https://www.amazon.co.uk/s?k=" + encodeURIComponent(book.title + " " + book.author);
+    }
+
+    function bookshopLink(book) {
+      return "https://bookshop.org/search?keywords=" + encodeURIComponent(book.title + " " + book.author);
+    }
+
+    function coverHtml(book) {
+      if (book.cover) return `<img class="cover" src="${book.cover}" alt="Cover of ${book.title}">`;
+      return `<div class="cover cover-placeholder">${book.title}</div>`;
+    }
+
+    function bookCard(b) {
+      return `
+        <div class="book">
+          ${coverHtml(b)}
+          <div>
+            <div class="byline">${b.author}${b.year ? " · " + b.year : ""}</div>
+            <h3>${b.title}${b.subtitle ? ": " + b.subtitle : ""}</h3>
+            <p class="synopsis">${b.synopsis}</p>
+            <div class="links">
+              <a href="${amazonLink(b)}" target="_blank" rel="noopener sponsored">Amazon →</a>
+              <a href="${bookshopLink(b)}" target="_blank" rel="noopener sponsored">Bookshop.org →</a>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // Last name of the first-listed author, used for sorting within each category
+    function surname(author) {
+      // Organisations sort under their full name
+      if (author === "Lonely Planet") return author;
+      const first = author.split(/ and |, /)[0].trim();
+      const parts = first.split(/\s+/);
+      return parts[parts.length - 1];
+    }
+
+    function render() {
+      const term = searchEl.value.trim().toLowerCase();
+      const cat = categoryEl.value;
+
+      const matching = BOOKS.filter(b =>
+        !term || (b.title + " " + b.author + " " + b.subtitle).toLowerCase().includes(term)
+      );
+
+      const uniqueCount = matching.length;
+      countEl.textContent = uniqueCount + (uniqueCount === 1 ? " book" : " books");
+
+      const groups = (cat ? [cat] : CATEGORIES)
+        .map(c => ({
+          name: c,
+          books: matching
+            .filter(b => b.categories.includes(c))
+            .sort((a, b) => surname(a.author).localeCompare(surname(b.author)) || a.title.localeCompare(b.title))
+        }))
+        .filter(g => g.books.length > 0);
+
+      if (groups.length === 0) {
+        resultsEl.innerHTML = '<div class="empty">No books match these filters. Try clearing one of them.</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = groups.map(g => `
+        <section class="group">
+          <h2>${g.name}</h2>
+          ${g.books.map(bookCard).join("")}
+        </section>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", render);
+    categoryEl.addEventListener("change", render);
+    document.getElementById("clear").addEventListener("click", () => {
+      searchEl.value = "";
+      categoryEl.value = "";
+      render();
+    });
+
+    render();
+  </script>
+
+</body>
+</html>

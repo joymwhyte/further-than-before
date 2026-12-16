@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>further than before | Your first ultra and beyond</title>
+  <style>
+    :root {
+      --sage: #738670;
+      --sage-deep: #5f7360;
+      --pale: #dfe9dc;
+      --bronze: #5a4426;
+      --white: #ffffff;
+      --font: 'Century Gothic', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font);
+      color: var(--bronze);
+      background: var(--sage);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    /* Top strip, matching the logo */
+    .edge {
+      height: 12px;
+      background: var(--white);
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.75rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--sage-deep);
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pale);
+    }
+
+    nav a:hover { color: var(--white); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4.5rem 1.5rem 3.5rem;
+    }
+
+    .hero svg {
+      width: min(640px, 100%);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin-top: 1.5rem;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: var(--pale);
+    }
+
+    .hero p {
+      max-width: 36rem;
+      margin: 1.25rem auto 2rem;
+      font-size: 1.1rem;
+      color: var(--pale);
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      background: var(--bronze);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .cta:hover { background: #4a3720; }
+
+    /* Section layout */
+    section {
+      padding: 3.5rem 1.5rem;
+    }
+
+    .intro {
+      max-width: 40rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .intro h2,
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--pale);
+      margin-bottom: 1rem;
+    }
+
+    .intro p {
+      color: var(--pale);
+    }
+
+    .rule {
+      width: 80px;
+      height: 2px;
+      background: var(--pale);
+      margin: 1.5rem auto 0;
+    }
+
+    /* Page cards */
+    .grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--pale);
+      padding: 2rem 1.75rem;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover { transform: translateY(-3px); }
+
+    .card .tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--bronze);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--bronze);
+      opacity: 0.85;
+    }
+
+    .card .more {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    /* Newsletter / sign-up */
+    .signup {
+      text-align: center;
+      background: var(--sage-deep);
+    }
+
+    .signup h2 {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--pale);
+      margin-bottom: 0.75rem;
+    }
+
+    .signup p {
+      color: var(--pale);
+      max-width: 34rem;
+      margin: 0 auto 1.75rem;
+    }
+
+    .signup form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .signup input[type="email"] {
+      font: inherit;
+      padding: 0.8rem 1rem;
+      min-width: 240px;
+      border: 2px solid var(--pale);
+      background: var(--white);
+      color: var(--bronze);
+    }
+
+    .signup button {
+      font: inherit;
+      padding: 0.8rem 1.75rem;
+      background: var(--bronze);
+      color: var(--white);
+      border: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .signup button:hover { background: #4a3720; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--pale);
+    }
+
+    footer a { color: var(--white); }
+
+    .edge-bottom {
+      height: 12px;
+      background: var(--white);
+    }
+
+    @media (max-width: 600px) {
+      nav { gap: 0.5rem 1rem; }
+      nav a { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edge"></div>
+
+  <nav>
+    <a href="ultra-calendar.html">UK Races</a>
+    <a href="training-plans.html">Training Plans</a>
+    <a href="support-groups.html">Support Groups</a>
+    <a href="books.html">Books</a>
+    <a href="podcasts.html">Podcasts</a>
+    <a href="kit.html">Kit</a>
+  </nav>
+
+  <header class="hero">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="further than before logo">
+      <defs>
+        <path id="range" d="M 140 220 C 180 200 220 186 250 178 C 275 190 300 205 330 196 C 360 186 375 158 390 150 C 415 170 440 190 470 194 C 500 198 520 180 540 172 C 575 190 610 210 662 220 Z"/>
+      </defs>
+      <rect width="800" height="500" fill="#738670"/>
+      <use href="#range" fill="#dfe9dc" transform="translate(32 0) translate(400 220) scale(1.08 1.25) translate(-400 -220)"/>
+      <use href="#range" fill="#5a4426"/>
+      <text x="400" y="330" text-anchor="middle" font-family="'Century Gothic', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-weight="300" font-size="66" letter-spacing="1" fill="#5a4426">further than before</text>
+      <line x1="88" y1="380" x2="132" y2="380" stroke="#5a4426" stroke-width="2"/>
+      <line x1="668" y1="380" x2="712" y2="380" stroke="#5a4426" stroke-width="2"/>
+      <text x="400" y="386" text-anchor="middle" font-family="'Century Gothic', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="17" letter-spacing="5" fill="#5a4426">YOUR FIRST ULTRA AND BEYOND</text>
+    </svg>
+
+    <h1>Further than before</h1>
+    <p>Whether this is your first ultra or your fiftieth, we're here to help you go further than you thought you could.</p>
+    <a class="cta" href="ultra-calendar.html">Find a race</a>
+  </header>
+
+  <section class="intro">
+    <div class="intro">
+      <h2>Your ultra starts here</h2>
+      <p>Race calendars, training plans, community, reading, listening and the kit to get you there. Everything you need for the trail, in one place.</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <section id="pages">
+    <div class="grid">
+
+      <a class="card" id="uk-races" href="ultra-calendar.html">
+        <span class="tag">Calendar</span>
+        <h3>UK Races</h3>
+        <p>Ultras and trail events across the UK, from first 50k to the big mountain challenges.</p>
+        <span class="more">Explore races →</span>
+      </a>
+
+      <a class="card" id="training-plans" href="training-plans.html">
+        <span class="tag">Training</span>
+        <h3>Training Plans</h3>
+        <p>Structured plans for your first ultra and beyond, built around your time and experience.</p>
+        <span class="more">View plans →</span>
+      </a>
+
+      <a class="card" id="support-groups" href="support-groups.html">
+        <span class="tag">Community</span>
+        <h3>Support Groups</h3>
+        <p>Runners near you and online, sharing miles, advice and the occasional bad day.</p>
+        <span class="more">Find a group →</span>
+      </a>
+
+      <a class="card" id="books" href="books.html">
+        <span class="tag">Reading</span>
+        <h3>Ultra Books</h3>
+        <p>Race memoirs, training guides and the stories that keep you going when the miles get long.</p>
+        <span class="more">Browse books →</span>
+      </a>
+
+      <a class="card" id="podcasts" href="podcasts.html">
+        <span class="tag">Listening</span>
+        <h3>Ultra Podcasts</h3>
+        <p>Conversations with runners, coaches and race directors for the commute and the long run.</p>
+        <span class="more">Listen now →</span>
+      </a>
+
+      <a class="card" id="kit" href="kit.html">
+        <span class="tag">Gear</span>
+        <h3>Kit</h3>
+        <p>Packs, shoes, nutrition and the essentials we'd actually take on our own runs.</p>
+        <span class="more">Shop kit →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="signup">
+    <h2>Follow us on Instagram</h2>
+    <p>Race news, training tips and behind-the-scenes from the trail.</p>
+    <a class="cta" href="https://www.instagram.com/furtherthanbeforeultra" target="_blank" rel="noopener">Follow us on Instagram</a>
+  </section>
+
+  <footer>
+    <p>&copy; furtherthanbefore. <a href="mailto:hello@furtherthanbefore.co.uk">hello@furtherthanbefore.co.uk</a></p>
+  </footer>
+
+  <div class="edge-bottom"></div>
+
+</body>
+</html>

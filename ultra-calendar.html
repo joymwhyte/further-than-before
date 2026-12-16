@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK Ultra Calendar | further than before</title>
+  <style>
+    :root {
+      --sage: #738670;
+      --sage-deep: #5f7360;
+      --pale: #dfe9dc;
+      --bronze: #5a4426;
+      --white: #ffffff;
+      --font: 'Century Gothic', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--sage);
+      color: var(--bronze);
+      line-height: 1.6;
+    }
+    .edge { height: 12px; background: var(--white); }
+    header {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 300;
+      color: var(--pale);
+      letter-spacing: 0.02em;
+    }
+    header p {
+      max-width: 38rem;
+      margin: 1rem auto 0;
+      color: var(--pale);
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 3rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 0.75rem;
+      background: var(--sage-deep);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .filters label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pale);
+      margin-bottom: 0.35rem;
+    }
+    .filters input,
+    .filters select {
+      width: 100%;
+      font: inherit;
+      padding: 0.6rem 0.75rem;
+      border: 2px solid var(--pale);
+      background: var(--white);
+      color: var(--bronze);
+    }
+    .filter-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--pale);
+      font-size: 0.9rem;
+    }
+    .filter-actions button {
+      font: inherit;
+      padding: 0.55rem 1.25rem;
+      background: var(--bronze);
+      color: var(--white);
+      border: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .filter-actions button:hover { background: #4a3720; }
+
+    .count {
+      color: var(--pale);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Event cards */
+    .event {
+      background: var(--pale);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .event .when {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      margin-bottom: 0.3rem;
+    }
+    .event h3 {
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 0.35rem;
+    }
+    .event .details {
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--white);
+      padding: 0.15rem 0.6rem;
+      font-size: 0.8rem;
+    }
+    .event .source {
+      font-size: 0.75rem;
+      color: var(--sage-deep);
+      margin-top: 0.5rem;
+    }
+
+    .empty {
+      background: var(--pale);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .note {
+      background: var(--sage-deep);
+      color: var(--pale);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: var(--pale);
+      font-size: 0.85rem;
+    }
+    .edge-bottom { height: 12px; background: var(--white); }
+
+    @media (max-width: 640px) {
+      .filters { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edge"></div>
+
+  <header>
+    <h1>UK ultra calendar 2027</h1>
+    <p>Search and filter UK ultras and long-distance walks for 2027 by format, distance, terrain and who can take part.</p>
+  </header>
+
+  <main>
+
+    <div class="filters">
+      <div>
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Event name or location">
+      </div>
+      <div>
+        <label for="format">Format</label>
+        <select id="format">
+          <option value="">All formats</option>
+          <option value="Point-to-point">Point-to-point</option>
+          <option value="Loop">Looped challenge</option>
+          <option value="Time challenge">Time challenge</option>
+          <option value="Multi-day">Multi-day</option>
+          <option value="Choice of distances">Choice of distances</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="distance">Distance</label>
+        <select id="distance">
+          <option value="">All distances</option>
+          <option value="42-60">42–60 km (26–37 mi)</option>
+          <option value="61-80">61–80 km (38–50 mi)</option>
+          <option value="81-100">81–100 km (51–62 mi)</option>
+          <option value="101-150">101–150 km (63–93 mi)</option>
+          <option value="151-200">151–200 km (94–124 mi)</option>
+          <option value="200+">200 km+ (125+ mi)</option>
+          <option value="Varies">Choice or variable distance</option>
+          <option value="TBC">Distance to be confirmed</option>
+        </select>
+      </div>
+      <div>
+        <label for="terrain">Terrain</label>
+        <select id="terrain">
+          <option value="">All terrains</option>
+          <option value="Road">Road</option>
+          <option value="Trail">Trail</option>
+          <option value="Gravel">Gravel</option>
+          <option value="Mountain">Mountain</option>
+          <option value="Mixed">Mixed</option>
+          <option value="Unconfirmed">Not yet confirmed</option>
+        </select>
+      </div>
+      <div>
+        <label for="participation">Open to</label>
+        <select id="participation">
+          <option value="">Walkers and runners</option>
+          <option value="Walkers">Walkers</option>
+          <option value="Runners">Runners</option>
+          <option value="Walkers and runners">Walkers and runners</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <span id="resultCount"></span>
+        <button type="button" id="clear">Clear filters</button>
+      </div>
+    </div>
+
+    <div id="results"></div>
+
+    <div class="note">
+      Listings come from third-party sites and may change. Where an event has a choice of distances, or a distance set by the race format, the card says so. Terrain marked "not yet confirmed" hasn't been checked against the organiser's page, and "mixed" entries are estimates until the organiser confirms them.
+    </div>
+
+  </main>
+
+  <footer>
+    <p>further than before</p>
+  </footer>
+
+  <div class="edge-bottom"></div>
+
+  <script>
+    // Distance brackets in km, with mileage equivalents for display
+    const BRACKETS = {
+      "42-60":   { label: "42–60 km (26–37 mi)",   min: 42,  max: 60 },
+      "61-80":   { label: "61–80 km (38–50 mi)",   min: 61,  max: 80 },
+      "81-100":  { label: "81–100 km (51–62 mi)",  min: 81,  max: 100 },
+      "101-150": { label: "101–150 km (63–93 mi)", min: 101, max: 150 },
+      "151-200": { label: "151–200 km (94–124 mi)", min: 151, max: 200 },
+      "200+":    { label: "200 km+ (125+ mi)",     min: 200, max: Infinity }
+    };
+
+    // UK ultras and long-distance walks, 2027
+    // distanceKm is null where the distance is not confirmed
+    const EVENTS = [
+      {
+        "name": "Country to Capital Ultra",
+        "date": "2027-01-09",
+        "endDate": null,
+        "location": "Wendover, Buckinghamshire to Little Venice, London",
+        "format": "Point-to-point",
+        "terrain": "Mixed",
+        "terrainNote": "Listing says trail shoes are advised, with road shoes useful for the canal towpath section.",
+        "distanceKm": 69.2,
+        "distanceType": "fixed",
+        "distanceText": "43 miles",
+        "distanceNote": "Find a Race lists £90.43 including fees.",
+        "participation": "Runners",
+        "price": "£85",
+        "source": "Let's Do This",
+        "url": "https://www.letsdothis.com/gb/e/country-to-capital-ultra-45-17588",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife North Cornwall",
+        "date": "2027-01-09",
+        "endDate": null,
+        "location": "North Cornwall coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 50.5,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 31.4-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Hardmoors 30",
+        "date": "2027-01-09",
+        "endDate": null,
+        "location": "Robin Hood's Bay, North Yorkshire",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 48.3,
+        "distanceType": "fixed",
+        "distanceText": "30 miles",
+        "distanceNote": "Organiser gives the distance as about 30 miles.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Hardmoors",
+        "url": "https://www.hardmoors110.org.uk/hardmoors-30/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Winter Spine Challenger South",
+        "date": "2027-01-09",
+        "endDate": "2027-01-11",
+        "location": "Edale, Derbyshire to Hawes, North Yorkshire",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 173.8,
+        "distanceType": "fixed",
+        "distanceText": "108 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/?p=822",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Winter Spine Sprint South",
+        "date": "2027-01-09",
+        "endDate": "2027-01-10",
+        "location": "Edale, Derbyshire to Hebden Bridge",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 74.0,
+        "distanceType": "fixed",
+        "distanceText": "46 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/?p=820",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Winter Spine",
+        "date": "2027-01-10",
+        "endDate": "2027-01-16",
+        "location": "Edale, Derbyshire to Kirk Yetholm, Scottish Borders",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 431.3,
+        "distanceType": "fixed",
+        "distanceText": "268 miles",
+        "distanceNote": "156-hour limit.",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/race/montane-winter-spine/montane-winter-spine-spine/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Winter Spine Sprint North",
+        "date": "2027-01-12",
+        "endDate": "2027-01-13",
+        "location": "Brown Rigg to Kirk Yetholm, Scottish Borders",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 69.2,
+        "distanceType": "fixed",
+        "distanceText": "43 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/?p=3652",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "48th Winter Tanners",
+        "date": "2027-01-17",
+        "endDate": null,
+        "location": "Leatherhead, Surrey",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface; it says the route changes each year.",
+        "distanceKm": 48.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 30 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "£10–£33",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=33768",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Arc 100M (Arc of Attrition by UTMB)",
+        "date": "2027-01-22",
+        "endDate": "2027-01-24",
+        "location": "Coverack to Perranporth, Cornwall",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 174.4,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "Organiser gives 174.4 km on one view and 173 km on another.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Arc of Attrition by UTMB",
+        "url": "https://arcofattrition.utmb.world/races/Arc100M",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife South Devon",
+        "date": "2027-01-23",
+        "endDate": null,
+        "location": "South Devon coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 53.1,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 33-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Wilmot Wander",
+        "date": "2027-01-31",
+        "endDate": null,
+        "location": "Chaddesden, Derby, Derbyshire",
+        "format": "Loop",
+        "terrain": "Mixed",
+        "terrainNote": "Organiser describes field paths, parkland and canal towpath with hilly sections.",
+        "distanceKm": 51.5,
+        "distanceType": "fixed",
+        "distanceText": "32 miles",
+        "distanceNote": "Non-Long Distance Walkers Association event listed by the Long Distance Walkers Association.",
+        "participation": "Walkers and runners",
+        "price": "£20",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34122",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Winterfold 55",
+        "date": "2027-02-06",
+        "endDate": null,
+        "location": "Mickleham Village Hall, Surrey Hills",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 88.5,
+        "distanceType": "fixed",
+        "distanceText": "55 miles",
+        "distanceNote": "Single-loop winter trail ultra through the Surrey Hills, with 5,780 ft of ascent, three aid stations and a 16-hour cut-off. Crews and pacers allowed. Runners must be 20 or over on race day.",
+        "participation": "Runners",
+        "price": "£95 affiliated / £97 unaffiliated",
+        "source": "Canary Trail Events",
+        "url": "https://www.canarytrailevents.com/winterfold552027",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "1st Surrey Loops",
+        "date": "2027-02-14",
+        "endDate": null,
+        "location": "Tilford, Surrey",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface.",
+        "distanceKm": 48.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 30 miles",
+        "distanceNote": "Three 10-mile loops. Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£13–£36",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=33769",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife Northumberland",
+        "date": "2027-02-20",
+        "endDate": null,
+        "location": "Northumberland coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 58.1,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 36.1-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Roundhay 50",
+        "date": "2027-02-20",
+        "endDate": "2027-02-21",
+        "location": "Roundhay, Leeds, West Yorkshire",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page names places on the two loops but doesn't describe the surface.",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Later start is aimed at faster walkers and runners.",
+        "participation": "Walkers and runners",
+        "price": "£35–£50",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=33670",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Chester Ultra 50 Mile",
+        "date": "2027-02-27",
+        "endDate": null,
+        "location": "Ellesmere Port, Cheshire",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Organiser lists the 2027 race as sold out.",
+        "participation": "Runners",
+        "price": "£137–£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/chester-ultra-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife Sussex",
+        "date": "2027-03-06",
+        "endDate": null,
+        "location": "Sussex coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 52.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 32.5-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "50th Sevenoaks Circular",
+        "date": "2027-03-14",
+        "endDate": null,
+        "location": "Sevenoaks, Kent",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page gives ascent but doesn't describe the route surface.",
+        "distanceKm": 48.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 30 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=33566",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "BB-Charnwood Marathon",
+        "date": "2027-03-20",
+        "endDate": null,
+        "location": "Loughborough, Leicestershire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page lists places on the route but doesn't describe the surface.",
+        "distanceKm": 43.5,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 27 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "£17–£21",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34042",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Bath 50 Challenge",
+        "date": "2027-03-20",
+        "endDate": null,
+        "location": "Bath, Somerset",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 50.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/bath-50-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Daffodil Dawdle",
+        "date": "2027-03-20",
+        "endDate": null,
+        "location": "Cambridge, Cambridgeshire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface.",
+        "distanceKm": 50.4,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 31.3 miles (50 km)",
+        "distanceNote": "Route notes give the long route as 31.5 miles.",
+        "participation": "Walkers and runners",
+        "price": "£18–£25",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34495",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Hardmoors 55",
+        "date": "2027-03-20",
+        "endDate": null,
+        "location": "Guisborough to Helmsley, North Yorkshire",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 88.5,
+        "distanceType": "fixed",
+        "distanceText": "55 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Hardmoors",
+        "url": "https://www.hardmoors110.org.uk/hardmoors-55/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Hundred Hills 50km",
+        "date": "2027-03-20",
+        "endDate": null,
+        "location": "Chiltern Hills",
+        "format": "Other",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 50.0,
+        "distanceType": "fixed",
+        "distanceText": "50 km",
+        "distanceNote": "Organiser doesn't give the start; a listing site places it at Stonor.",
+        "participation": "Runners",
+        "price": "£80",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Cerne Giant 2027",
+        "date": "2027-03-21",
+        "endDate": null,
+        "location": "Cerne Abbas, Dorset",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser describes hills, downs and villages but not the path surface.",
+        "distanceKm": 48.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 30 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "£15–£25",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=33751",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Manchester to Liverpool Ultra 50 Mile",
+        "date": "2027-03-26",
+        "endDate": null,
+        "location": "Manchester to Liverpool",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Organiser lists the 2027 race as sold out apart from a few reserved places.",
+        "participation": "Runners",
+        "price": "£137–£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/liverpool-to-manchester-ultra/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Northern Traverse 2027",
+        "date": "2027-04-03",
+        "endDate": "2027-04-07",
+        "location": "St Bees to Robin Hood's Bay",
+        "format": "Multi-day",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 295.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 295 km",
+        "distanceNote": "Five-day traverse across three national parks. Includes the Lakes, Dales and Moors Traverses. One source lists 53, 80 and 96 km options alongside the full route.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "SiEntries",
+        "url": "https://www.sientries.co.uk/event/northern-traverse-2027",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "The Three Shires",
+        "date": "2027-04-03",
+        "endDate": null,
+        "location": "Swythamley, Staffordshire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page lists landmarks on the route but doesn't describe the surface.",
+        "distanceKm": 48.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 30 miles",
+        "distanceNote": "Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£11–£18",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=32530",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Woldsman 30",
+        "date": "2027-04-03",
+        "endDate": null,
+        "location": "Driffield, East Yorkshire",
+        "format": "Other",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface.",
+        "distanceKm": 51.5,
+        "distanceType": "fixed",
+        "distanceText": "32 miles",
+        "distanceNote": "No 50-mile option in 2027.",
+        "participation": "Walkers and runners",
+        "price": "£22",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=33724",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "South Downs Way 50",
+        "date": "2027-04-10",
+        "endDate": null,
+        "location": "Worthing to Eastbourne",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£118",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Spring in Lakeland",
+        "date": "2027-04-10",
+        "endDate": "2027-04-11",
+        "location": "Coniston, Cumbria",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page gives ascent and says navigation skills are needed but doesn't describe the surface.",
+        "distanceKm": 80.5,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 miles",
+        "distanceNote": "Separate start times for walkers and runners.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/Lakeland/E/33665/spring-in-lakeland.html",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The 11th Capital Challenge",
+        "date": "2027-04-10",
+        "endDate": null,
+        "location": "Waterloo, London",
+        "format": "Other",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser calls the urban route almost mud-free but doesn't give the surface mix.",
+        "distanceKm": 45.1,
+        "distanceType": "fixed",
+        "distanceText": "28 miles",
+        "distanceNote": "Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34026",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Chester Ultra 100 Mile",
+        "date": "2027-04-17",
+        "endDate": null,
+        "location": "Ellesmere Port, Cheshire",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 164.2,
+        "distanceType": "fixed",
+        "distanceText": "102 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£227–£229",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/chester-ultra-100/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Ultra X Spring Trail Series",
+        "date": "2027-04-17",
+        "endDate": null,
+        "location": "Midhurst, West Sussex (Cowdray Park)",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 110.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 110 km",
+        "distanceNote": "Five distances: 12 km, 25 km, 50 km, 50 miles and 110 km. Another source lists 75 km, 50 km and 25 km, so check the organiser's page.",
+        "participation": "Walkers and runners",
+        "price": "£39–£180",
+        "source": "Ultra X",
+        "url": "https://findarace.com/index.php/events/ultra-x-spring-trail-series",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Windsor 50 Challenge",
+        "date": "2027-04-17",
+        "endDate": null,
+        "location": "Windsor, Berkshire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 50.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/easter-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "A Coventry Way 50",
+        "date": "2027-04-24",
+        "endDate": "2027-04-25",
+        "location": "Meriden, West Midlands",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser describes a countryside route around Coventry but not the surface.",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£30–£40",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34222",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife Pembrokeshire",
+        "date": "2027-04-24",
+        "endDate": null,
+        "location": "Pembrokeshire coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 55.8,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 34.7-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The Fellsman 2027",
+        "date": "2027-04-24",
+        "endDate": "2027-04-25",
+        "location": "Ingleton to Threshfield, Yorkshire Dales",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "Hard moorland and fell terrain.",
+        "distanceKm": 98.2,
+        "distanceType": "fixed",
+        "distanceText": "61 miles",
+        "distanceNote": "Over 11,000 ft of ascent with 25 checkpoints, organised by Keighley Scout Service Network. Open to walkers and runners.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Fellsman",
+        "url": "https://fellsman.org.uk/the-event/",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "The Fellsman Dart 2027",
+        "date": "2027-04-24",
+        "endDate": "2027-04-25",
+        "location": "Redshaw to Threshfield, Yorkshire Dales",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "Hard moorland and fell terrain.",
+        "distanceKm": 48.3,
+        "distanceType": "fixed",
+        "distanceText": "30 miles",
+        "distanceNote": "Shorter version of the Fellsman, covering the second half of the route with 4,200 ft of ascent and 13 checkpoints. Open to walkers and runners.",
+        "participation": "Walkers and runners",
+        "price": "£70",
+        "source": "SiEntries",
+        "url": "https://siew2.sientries.co.uk/event/the-fellsman-dart-2027",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Pewsey Downsaround",
+        "date": "2027-04-25",
+        "endDate": null,
+        "location": "Pewsey, Wiltshire",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 56.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 35 miles",
+        "distanceNote": "Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£11–£16",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34234",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Isle of Wight Ultra Challenge",
+        "date": "2027-05-01",
+        "endDate": "2027-05-02",
+        "location": "Chale, Isle of Wight",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 106.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 106 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/isle-of-wight-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Pennine Barrier Ultra 50 Mile",
+        "date": "2027-05-01",
+        "endDate": null,
+        "location": "Malham, North Yorkshire",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Organiser lists the 2027 race as sold out.",
+        "participation": "Runners",
+        "price": "£137–£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/pennine-barrier-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Thames Path 100",
+        "date": "2027-05-01",
+        "endDate": "2027-05-02",
+        "location": "Richmond, London to Oxford",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£225",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Ultra X Scotland",
+        "date": "2027-05-01",
+        "endDate": "2027-05-02",
+        "location": "Loch Ness, Scottish Highlands",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 160.9,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 miles",
+        "distanceNote": "Entry by ballot for 2027. Options include 12 km, 25 km, 50 km, 60 km, 110 km and 100 miles.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra X",
+        "url": "https://ultra-x.co/?p=46881",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "The Wrath",
+        "date": "2027-05-02",
+        "endDate": null,
+        "location": "Fort William to Cape Wrath, Highland",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser says the route is unmarked and remote but doesn't describe the surface.",
+        "distanceKm": null,
+        "distanceType": "tbc",
+        "distanceText": "Distance to be confirmed by organiser",
+        "distanceNote": "Follows the full Cape Wrath Trail; organiser hasn't published the distance on the pages checked.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/wrath/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The Wrath: Challenger South",
+        "date": "2027-05-02",
+        "endDate": null,
+        "location": "Fort William to Strathcarron",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "Mountain route with remote sections.",
+        "distanceKm": null,
+        "distanceType": "tbc",
+        "distanceText": "Distance to be confirmed by organiser",
+        "distanceNote": "Mid-distance option on The Wrath, with a 56-hour cut-off. Start time to be confirmed. Subject to final confirmation.",
+        "participation": "Runners",
+        "price": "£595",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/wrath/",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "The Wrath: Full (formerly Cape Wrath Ultra)",
+        "date": "2027-05-02",
+        "endDate": null,
+        "location": "Fort William to Cape Wrath",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "Mountain route with remote sections.",
+        "distanceKm": 379.8,
+        "distanceType": "fixed",
+        "distanceText": "236 miles",
+        "distanceNote": "Solo, self-sufficient, non-stop Spine-style race from Fort William to Cape Wrath, with a 7-day cut-off. Subject to final confirmation.",
+        "participation": "Runners",
+        "price": "£1,495",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/wrath/",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "The Wrath: Sprint South",
+        "date": "2027-05-02",
+        "endDate": null,
+        "location": "Fort William to Kinloch Hourn",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "Mountain route with remote sections.",
+        "distanceKm": null,
+        "distanceType": "tbc",
+        "distanceText": "Distance to be confirmed by organiser",
+        "distanceNote": "Accessible entry point on The Wrath, with a 24-hour cut-off and two welfare stops. Start time to be confirmed. Subject to final confirmation.",
+        "participation": "Runners",
+        "price": "£185",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/wrath/",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Endurancelife Exmoor",
+        "date": "2027-05-08",
+        "endDate": null,
+        "location": "Exmoor coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 51.2,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 31.8-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The Ridgeway 40 Walk",
+        "date": "2027-05-08",
+        "endDate": null,
+        "location": "Avebury, Wiltshire to Streatley, Berkshire",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 64.4,
+        "distanceType": "fixed",
+        "distanceText": "40 miles",
+        "distanceNote": "Non-Long Distance Walkers Association event listed by the Long Distance Walkers Association. Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£15–£18",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34008",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Eryri 100M (Eryri by UTMB)",
+        "date": "2027-05-14",
+        "endDate": null,
+        "location": "Llanberis, Eryri (Snowdonia)",
+        "format": "Other",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 163.0,
+        "distanceType": "fixed",
+        "distanceText": "163 km",
+        "distanceNote": "Part of the UTMB World Series. 9,200 m of ascent, with a 48-hour maximum race time. Formerly Ultra-Trail Snowdonia.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Eryri by UTMB",
+        "url": "https://eryri.utmb.world/races/ERYRI-100M",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Eryri 80K (Eryri by UTMB)",
+        "date": "2027-05-14",
+        "endDate": null,
+        "location": "Caernarfon to Eryri (Snowdonia)",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 80.0,
+        "distanceType": "fixed",
+        "distanceText": "80 km",
+        "distanceNote": "Part of the UTMB World Series. Starts on the coast at Caernarfon and finishes in the mountains, with a 16-hour maximum race time.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Eryri by UTMB",
+        "url": "https://eryri.utmb.world/races/Eryri-80K",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Eryri 100K (Eryri by UTMB)",
+        "date": "2027-05-15",
+        "endDate": null,
+        "location": "Llanberis, Eryri (Snowdonia)",
+        "format": "Other",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 108.0,
+        "distanceType": "fixed",
+        "distanceText": "108 km",
+        "distanceNote": "Part of the UTMB World Series. 5,800 m of ascent, with a 32-hour 30-minute maximum race time.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Eryri by UTMB",
+        "url": "https://eryri.utmb.world/races/eryri-100K",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Eryri 50K (Eryri by UTMB)",
+        "date": "2027-05-15",
+        "endDate": null,
+        "location": "Llanberis, Eryri (Snowdonia)",
+        "format": "Other",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 50.0,
+        "distanceType": "fixed",
+        "distanceText": "50 km",
+        "distanceNote": "Distance taken from the race name, so confirm with the organiser. Part of the UTMB World Series, with a 14-hour maximum race time. No drop bag service.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Eryri by UTMB",
+        "url": "https://eryri.utmb.world/races/Eryri-50K",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Jurassic Coast Ultra Challenge",
+        "date": "2027-05-15",
+        "endDate": "2027-05-16",
+        "location": "Corfe Castle to Bridport, Dorset",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/jurassic-coast-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "North Downs Way 50",
+        "date": "2027-05-15",
+        "endDate": null,
+        "location": "Farnham, Surrey to Knockholt Pound, Kent",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£118",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Hardmoors 160",
+        "date": "2027-05-21",
+        "endDate": "2027-05-23",
+        "location": "Scalby, Scarborough to Filey",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface.",
+        "distanceKm": 257.5,
+        "distanceType": "fixed",
+        "distanceText": "160 miles",
+        "distanceNote": "Some listing sites show 28–30 May or 4–6 June; organiser page says 21 May.",
+        "participation": "Runners",
+        "price": "£251–£273",
+        "source": "Hardmoors",
+        "url": "https://www.hardmoors110.org.uk/hardmoors-160/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Hardmoors 110",
+        "date": "2027-05-22",
+        "endDate": "2027-05-23",
+        "location": "Helmsley to Filey, North Yorkshire",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 177.0,
+        "distanceType": "fixed",
+        "distanceText": "110 miles",
+        "distanceNote": "Some listing sites show 5 June; organiser page says 22 May. Run in reverse direction for 2027 only.",
+        "participation": "Runners",
+        "price": "£200–£222",
+        "source": "Hardmoors",
+        "url": "https://www.hardmoors110.org.uk/hardmoors-110/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Jurassic Hundred 2027 (Long Distance Walkers Association Hundred)",
+        "date": "2027-05-29",
+        "endDate": "2027-05-31",
+        "location": "Axminster, Devon",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser describes coast path, estuary and heathland with steep climbs but not the surface mix.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "Long Distance Walkers Association page doesn't state the fee or whether runners can enter; a listing site gives £135 for Long Distance Walkers Association members.",
+        "participation": "Walkers",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/2027Hundred",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "London 2 Brighton Ultra Challenge",
+        "date": "2027-05-29",
+        "endDate": "2027-05-30",
+        "location": "Richmond to Brighton",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/london-2-brighton-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "West Highland Way Challenge Race: 96 miles",
+        "date": "2027-05-29",
+        "endDate": "2027-05-30",
+        "location": "Fort William to Milngavie",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 154.5,
+        "distanceType": "fixed",
+        "distanceText": "96 miles",
+        "distanceNote": "Optional Ben Nevis variant adds a summit and makes the race 107 miles.",
+        "participation": "Runners",
+        "price": "£150–£180",
+        "source": "gotrail.run",
+        "url": "https://gotrail.run/en/event/west-highland-way",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Endurancelife Classic Quarter",
+        "date": "2027-06-05",
+        "endDate": null,
+        "location": "Lizard Point to Land's End, Cornwall",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 70.8,
+        "distanceType": "fixed",
+        "distanceText": "44 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endure24 Reading 2027",
+        "date": "2027-06-05",
+        "endDate": "2027-06-06",
+        "location": "Reading, Berkshire",
+        "format": "Time challenge",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Listing doesn't describe the course surface.",
+        "distanceKm": null,
+        "distanceType": "variable",
+        "distanceText": "Time challenge: distance depends on how far you run",
+        "distanceNote": "Run as many laps as you can in the time limit.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Let's Do This",
+        "url": "https://www.letsdothis.com/o/threshold-sports-22071",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Lake District Ultra Challenge",
+        "date": "2027-06-05",
+        "endDate": "2027-06-06",
+        "location": "Kendal, Cumbria",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/lake-district-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Ultra Scotland 100 Mile",
+        "date": "2027-06-05",
+        "endDate": null,
+        "location": "St John's Town of Dalry to Galashiels",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 167.4,
+        "distanceType": "fixed",
+        "distanceText": "104 miles",
+        "distanceNote": "Page header says 5 June but its schedule says 4 June.",
+        "participation": "Runners",
+        "price": "£229",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/ultra-scotland-100/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Ultra Scotland 50 Mile",
+        "date": "2027-06-05",
+        "endDate": null,
+        "location": "St John's Town of Dalry to Moffat, Dumfries and Galloway",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 90.1,
+        "distanceType": "fixed",
+        "distanceText": "56 miles",
+        "distanceNote": "Branded as a 50-mile race; organiser gives 56 miles.",
+        "participation": "Runners",
+        "price": "£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/ultra-scotland-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "56th Six Shropshire Summits Challenge Walk",
+        "date": "2027-06-12",
+        "endDate": null,
+        "location": "Corndon Hill to Titterstone Clee, Shropshire",
+        "format": "Point-to-point",
+        "terrain": "Mixed",
+        "terrainNote": "Organiser describes footpaths and minor roads.",
+        "distanceKm": 57.9,
+        "distanceType": "fixed",
+        "distanceText": "36 miles",
+        "distanceNote": "Non-Long Distance Walkers Association event; organiser says no runners.",
+        "participation": "Walkers",
+        "price": "£18–£20",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34132",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Cotswold Way Ultra Challenge",
+        "date": "2027-06-12",
+        "endDate": "2027-06-13",
+        "location": "Cirencester, Gloucestershire",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/cotswold-way-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Summer Spine Challenger South",
+        "date": "2027-06-12",
+        "endDate": "2027-06-14",
+        "location": "Edale, Derbyshire to Hardraw, North Yorkshire",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 173.8,
+        "distanceType": "fixed",
+        "distanceText": "108 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/?p=1586",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Summer Spine Sprint South",
+        "date": "2027-06-12",
+        "endDate": "2027-06-13",
+        "location": "Edale, Derbyshire to Hebden Bridge",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 74.0,
+        "distanceType": "fixed",
+        "distanceText": "46 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://thespinerace.com/race/summer-spine/summer-spine-sprint/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "South Downs Way 100",
+        "date": "2027-06-12",
+        "endDate": "2027-06-13",
+        "location": "Winchester to Eastbourne",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£225",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "South Downs Way 50km",
+        "date": "2027-06-12",
+        "endDate": null,
+        "location": "Matterley Bowl to Queen Elizabeth Country Park, Hampshire",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 50.0,
+        "distanceType": "fixed",
+        "distanceText": "50 km",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£85",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Summer Spine",
+        "date": "2027-06-13",
+        "endDate": "2027-06-19",
+        "location": "Edale, Derbyshire to Kirk Yetholm, Scottish Borders",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 431.3,
+        "distanceType": "fixed",
+        "distanceText": "268 miles",
+        "distanceNote": "156-hour limit.",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://www.thespinerace.com/race/summer-spine/summer-spine-spine/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Montane Summer Spine Challenger North",
+        "date": "2027-06-13",
+        "endDate": "2027-06-17",
+        "location": "Hardraw, North Yorkshire to Kirk Yetholm, Scottish Borders",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 257.5,
+        "distanceType": "fixed",
+        "distanceText": "160 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "The Spine Race",
+        "url": "https://thespinerace.com/events/montane-summer-spine-challenger-nlkjx",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "North Norfolk 50 Challenge",
+        "date": "2027-06-19",
+        "endDate": null,
+        "location": "Cromer, Norfolk",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 55.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 55 km",
+        "distanceNote": "Organiser lists this as the longest option. The page gives both 19 June and 19–20 June.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/north-norfolk-50-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Race to the King 2027",
+        "date": "2027-06-19",
+        "endDate": null,
+        "location": "West Dean Gardens, Chichester, West Sussex",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Time Out Outdoors lists the full 100 km route as 103 km.",
+        "participation": "Walkers and runners",
+        "price": "From £55",
+        "source": "Let's Do This",
+        "url": "https://www.letsdothis.com/gb/e/race-to-the-king-2027-248935",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The 35th Durham Dales Challenge",
+        "date": "2027-06-19",
+        "endDate": null,
+        "location": "Wolsingham, County Durham",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser describes open moorland but not the path surface.",
+        "distanceKm": 48.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 30 miles",
+        "distanceNote": "Kit note mentions walking or running, but runners aren't explicitly invited.",
+        "participation": "Walkers",
+        "price": "£17–£24",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34237",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Ultra Wales 50 Mile",
+        "date": "2027-06-19",
+        "endDate": null,
+        "location": "Coed-y-Brenin, near Dolgellau, Gwynedd",
+        "format": "Loop",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 82.1,
+        "distanceType": "fixed",
+        "distanceText": "51 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/ultra-wales/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Snowdonia Challenge - Her Eryri",
+        "date": "2027-06-25",
+        "endDate": "2027-06-27",
+        "location": "Betws-y-Coed, Conwy",
+        "format": "Multi-day",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface.",
+        "distanceKm": 100.6,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 62.5 miles over three days",
+        "distanceNote": "Three daily routes; enter one, two or three days. Non-Long Distance Walkers Association event. Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "From £40",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=33857",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "North Yorks Ultra Challenge",
+        "date": "2027-06-26",
+        "endDate": "2027-06-27",
+        "location": "Scarborough, North Yorkshire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/north-yorks-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Peebles Pootle",
+        "date": "2027-06-26",
+        "endDate": null,
+        "location": "Peebles, Scottish Borders",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 44.4,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 27.6 miles",
+        "distanceNote": "Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£30–£35",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34264",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endure24 Leeds 2027",
+        "date": "2027-07-03",
+        "endDate": "2027-07-04",
+        "location": "Wetherby, West Yorkshire",
+        "format": "Time challenge",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Listing doesn't describe the course surface.",
+        "distanceKm": null,
+        "distanceType": "variable",
+        "distanceText": "Time challenge: distance depends on how far you run",
+        "distanceNote": "Run as many laps as you can in the time limit.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Let's Do This",
+        "url": "https://www.letsdothis.com/o/threshold-sports-22071",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Hardcoast 50",
+        "date": "2027-07-03",
+        "endDate": null,
+        "location": "Fraisthorpe to Whitby, Yorkshire",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser says further details are to follow.",
+        "distanceKm": 85.3,
+        "distanceType": "fixed",
+        "distanceText": "53 miles",
+        "distanceNote": "New race for 2027; organiser gives the distance as about 53 miles.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Hardmoors",
+        "url": "https://www.hardmoors110.org.uk/hardcoast-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Peak District Ultra Challenge",
+        "date": "2027-07-03",
+        "endDate": "2027-07-04",
+        "location": "Bakewell, Derbyshire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/peak-district-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Rat Race 100: Bamburgh to Edinburgh",
+        "date": "2027-07-03",
+        "endDate": "2027-07-05",
+        "location": "Bamburgh Castle to Edinburgh Castle",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page checked doesn't describe the 2027 route surface.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Rat Race",
+        "url": "https://www.ratrace.com/blog/why-its-time-to-stop-gatekeeping-100-milers-and-make-your-first-100-miler-possible/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Hallow 12 Parish Challenge",
+        "date": "2027-07-10",
+        "endDate": null,
+        "location": "Hallow, Worcestershire",
+        "format": "Loop",
+        "terrain": "Mixed",
+        "terrainNote": "Organiser describes footpaths, bridleways and short stretches of road.",
+        "distanceKm": 64.4,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 40 miles",
+        "distanceNote": "Non-Long Distance Walkers Association event. Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£16–£21",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34352",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "High Weald Challenge",
+        "date": "2027-07-10",
+        "endDate": null,
+        "location": "Langton Green, Kent",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface.",
+        "distanceKm": 48.3,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 30 miles",
+        "distanceNote": "Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34195",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Race to the Stones 2027",
+        "date": "2027-07-10",
+        "endDate": "2027-07-11",
+        "location": "Watlington, Oxfordshire to Avebury, Wiltshire",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Options: 50 km on either day, 100 km non-stop or over two days.",
+        "participation": "Walkers and runners",
+        "price": "£95–£280",
+        "source": "Time Out Outdoors",
+        "url": "https://www.timeoutdoors.com/threshold-sports/race-to-the-stones",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Gower Peninsula Ultra Challenge",
+        "date": "2027-07-17",
+        "endDate": "2027-07-18",
+        "location": "Penrice Castle, Gower, Swansea",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/gower-peninsula-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The Montane Lakeland 50 & 100",
+        "date": "2027-07-23",
+        "endDate": "2027-07-25",
+        "location": "Coniston, Cumbria",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 160.9,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 miles",
+        "distanceNote": "100-mile race is a circular route; the 50 runs from Dalemain to Coniston. Organiser also refers to a 105-mile course.",
+        "participation": "Walkers and runners",
+        "price": "Price on Montane website",
+        "source": "Lakeland 100",
+        "url": "https://www.lakeland100.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Beacons Way Ultra 100 Mile",
+        "date": "2027-07-24",
+        "endDate": null,
+        "location": "Abergavenny to Llangadog",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "Self-navigation with map and compass.",
+        "participation": "Runners",
+        "price": "£229",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/beacons-way-ultra-100/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Beacons Way Ultra 100 km",
+        "date": "2027-07-24",
+        "endDate": null,
+        "location": "Llangynidr to Llangadog",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 100.0,
+        "distanceType": "fixed",
+        "distanceText": "100 km",
+        "distanceNote": "Self-navigation with map and compass.",
+        "participation": "Runners",
+        "price": "£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/beacons-way-ultra-100km/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Rat Race 100: Edinburgh to Glamis",
+        "date": "2027-07-24",
+        "endDate": "2027-07-26",
+        "location": "Edinburgh Castle to Glamis Castle, Angus",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route surface.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "48-hour limit.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Rat Race",
+        "url": "https://www.ratrace.com/events/rat-race-100-edinburgh/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "South West Coast 50 Challenge",
+        "date": "2027-07-24",
+        "endDate": null,
+        "location": "Dunster, Somerset",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 50.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/sw-coast-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Ultra X Wales",
+        "date": "2027-07-24",
+        "endDate": "2027-07-25",
+        "location": "Brecon Beacons, Wales",
+        "format": "Choice of distances",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 110.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 110 km",
+        "distanceNote": "Provisional 2027 dates. Options include 12 km, 25 km, 50 km, 60 km and 110 km.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra X",
+        "url": "https://ultra-x.co/",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "North Downs 50 Challenge",
+        "date": "2027-07-31",
+        "endDate": null,
+        "location": "Guildford, Surrey",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 50.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/north-downs-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "North Downs Way 100",
+        "date": "2027-08-07",
+        "endDate": "2027-08-08",
+        "location": "North Downs Way, Surrey and Kent",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 165.8,
+        "distanceType": "fixed",
+        "distanceText": "103 miles",
+        "distanceNote": "Organiser doesn't name the start and finish on its race list.",
+        "participation": "Runners",
+        "price": "£225",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Race Across Scotland",
+        "date": "2027-08-07",
+        "endDate": "2027-08-11",
+        "location": "Portpatrick to Cockburnspath",
+        "format": "Point-to-point",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 346.0,
+        "distanceType": "fixed",
+        "distanceText": "215 miles",
+        "distanceNote": "Organiser says the finish is about 220 miles with checkpoint detours; 2027 race is full.",
+        "participation": "Runners",
+        "price": "From £799",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/ultra-great-britain/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The Copthorne Heavy 2027",
+        "date": "2027-08-13",
+        "endDate": null,
+        "location": "Copthorne Loop, Surrey",
+        "format": "Time challenge",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": null,
+        "distanceType": "variable",
+        "distanceText": "Time challenge: distance depends on how far you run",
+        "distanceNote": "Backyard-style race starting at 6pm on Friday. Runners complete one full Copthorne loop every three hours and earn the right to start the next. Ends when runners cannot finish a loop in time.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Canary Trail Events",
+        "url": "https://www.canarytrailevents.com/thecopthorneheavy",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Open to Offas",
+        "date": "2027-08-14",
+        "endDate": null,
+        "location": "Cilcain, North East Wales",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 51.5,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 32 miles",
+        "distanceNote": "",
+        "participation": "Walkers and runners",
+        "price": "£16–£22",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34493",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Sirona 100 2027",
+        "date": "2027-08-14",
+        "endDate": null,
+        "location": "Barmouth to Mwnt, Wales",
+        "format": "Point-to-point",
+        "terrain": "Mixed",
+        "terrainNote": "Listing describes mixed terrain along the Wales Coast Path.",
+        "distanceKm": 160.9,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 miles",
+        "distanceNote": "The 100 km option starts at Dyfi Furnace. Listing doesn't say whether walkers can enter.",
+        "participation": "Runners",
+        "price": "£153.70–£217.30",
+        "source": "Let's Do This",
+        "url": "https://www.letsdothis.com/gb/e/262684",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Rat Race 100: Glamis Castle to Stirling Castle",
+        "date": "2027-08-28",
+        "endDate": "2027-08-30",
+        "location": "Glamis Castle, Angus to Stirling Castle",
+        "format": "Point-to-point",
+        "terrain": "Mixed",
+        "terrainNote": "Listing describes the route as multi-terrain running.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "48-hour limit.",
+        "participation": "Walkers and runners",
+        "price": "£339",
+        "source": "Time Out Outdoors",
+        "url": "https://www.timeoutdoors.com/events/100-glamis-to-stirling-ultramarathon",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "The Borders Ultra Challenge",
+        "date": "2027-08-28",
+        "endDate": "2027-08-29",
+        "location": "Berwick-upon-Tweed to North Berwick",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 84.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 84 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/the-borders-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "64th Across Wales Walk",
+        "date": "2027-09-04",
+        "endDate": null,
+        "location": "Anchor (Welsh border) to Clarach, Ceredigion",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser mentions countryside and a crossing of Plynlimon but not the surface.",
+        "distanceKm": 72.4,
+        "distanceType": "fixed",
+        "distanceText": "45 miles",
+        "distanceNote": "Non-Long Distance Walkers Association event; page mentions walkers only.",
+        "participation": "Walkers",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34405",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "South Coast Ultra Challenge",
+        "date": "2027-09-04",
+        "endDate": "2027-09-05",
+        "location": "Eastbourne to Arundel",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 100.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/south-coast-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Yr Wyddfa Snowdon Ultra 100 Mile",
+        "date": "2027-09-04",
+        "endDate": null,
+        "location": "Betws-y-Coed, Conwy",
+        "format": "Loop",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 164.2,
+        "distanceType": "fixed",
+        "distanceText": "102 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£229",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/snowdon-ultra-100/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Yr Wyddfa Snowdon Ultra 50 Mile",
+        "date": "2027-09-04",
+        "endDate": null,
+        "location": "Betws-y-Coed, Conwy",
+        "format": "Loop",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 72.4,
+        "distanceType": "fixed",
+        "distanceText": "45 miles",
+        "distanceNote": "Branded as a 50-mile race; organiser gives 45 miles.",
+        "participation": "Runners",
+        "price": "£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/snowdon-ultra-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Dragon's Back Race",
+        "date": "2027-09-06",
+        "endDate": "2027-09-11",
+        "location": "Conwy Castle to Cardiff Castle",
+        "format": "Multi-day",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 380.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 380 km over six days",
+        "distanceNote": "Shorter two-day options (110 km and 137 km) and a Hatchling option are also offered.",
+        "participation": "Runners",
+        "price": "£399–£2,095",
+        "source": "Time Out Outdoors",
+        "url": "https://www.timeoutdoors.com/events/dragons-back-race",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Dragon's Back Race: Dragon's Fire",
+        "date": "2027-09-06",
+        "endDate": "2027-09-07",
+        "location": "Conwy to Dolgellau",
+        "format": "Multi-day",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 110.0,
+        "distanceType": "fixed",
+        "distanceText": "110 km",
+        "distanceNote": "Two-day northern challenge over the most technical terrain, with 7,300 m of ascent. Starts with the full field at Conwy Castle.",
+        "participation": "Runners",
+        "price": "£599",
+        "source": "Dragon's Back Race",
+        "url": "https://www.dragonsbackrace.com/enter-1",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Dragon's Back Race: Full Dragon",
+        "date": "2027-09-06",
+        "endDate": "2027-09-11",
+        "location": "Conwy to Cardiff",
+        "format": "Multi-day",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 380.0,
+        "distanceType": "fixed",
+        "distanceText": "380 km",
+        "distanceNote": "Six-day mountain stage race along the spine of Wales, with 16,400 m of ascent. Official 2027 dates on the organiser's site.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Dragon's Back Race",
+        "url": "https://www.dragonsbackrace.com/enter-1",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Dragon's Back Race: Hatchling",
+        "date": "2027-09-06",
+        "endDate": "2027-09-11",
+        "location": "Conwy to Cardiff",
+        "format": "Choice of distances",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 190.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including ~190 km",
+        "distanceNote": "Build-your-own route along the Full Dragon course, run or fast-hiked in daily halves, with camps and medics. Those on the full course who miss a cut-off can switch to it. Distance is approximate.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Dragon's Back Race",
+        "url": "https://www.dragonsbackrace.com/enter-1",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Dragon's Back Race: Dragon's Tail",
+        "date": "2027-09-10",
+        "endDate": "2027-09-11",
+        "location": "Llandovery to Cardiff",
+        "format": "Multi-day",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 137.0,
+        "distanceType": "fixed",
+        "distanceText": "137 km",
+        "distanceNote": "Two-day southern finale across the Brecon Beacons, with 4,500 m of ascent and the longest daily distances of any two-day format. Finishes at Cardiff Castle.",
+        "participation": "Runners",
+        "price": "£399",
+        "source": "Dragon's Back Race",
+        "url": "https://www.dragonsbackrace.com/enter-1",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Shotley 50",
+        "date": "2027-09-11",
+        "endDate": "2027-09-12",
+        "location": "Shotley Peninsula, Suffolk",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page says route details are to follow.",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Joint Essex & Herts and Norfolk & Suffolk group event, listed twice by the Long Distance Walkers Association. Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34019",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Thames Path Ultra Challenge",
+        "date": "2027-09-11",
+        "endDate": "2027-09-12",
+        "location": "Putney Bridge, London to Henley-on-Thames",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 160.9,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 100 miles",
+        "distanceNote": "100 miles is a special option; the standard full route is 100 km.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/thames-path-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "8th Surrey Tops",
+        "date": "2027-09-18",
+        "endDate": "2027-09-19",
+        "location": "Witley, Surrey",
+        "format": "Other",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser describes a hilly route with night navigation but not the surface.",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Runners start three hours after walkers.",
+        "participation": "Walkers and runners",
+        "price": "£27–£50",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34372",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Chiltern Wonderland 50",
+        "date": "2027-09-18",
+        "endDate": null,
+        "location": "Chiltern Hills",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Single loop; start not named on the race list.",
+        "participation": "Runners",
+        "price": "£118",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Grand Tour of the Ben 100K",
+        "date": "2027-09-18",
+        "endDate": null,
+        "location": "Fort William",
+        "format": "Other",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 90.0,
+        "distanceType": "fixed",
+        "distanceText": "90 km",
+        "distanceNote": "Part of Skyline Scotland by UTMB. 2,430 m of ascent, with an 18-hour maximum race time. Mandatory kit list for 2027 to follow.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Skyline Scotland by UTMB",
+        "url": "https://skylinescotland.utmb.world/en/races/Grand-Tour-of-the-Ben-100K",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Hardmoors 60",
+        "date": "2027-09-18",
+        "endDate": null,
+        "location": "Guisborough to Filey, North Yorkshire",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 96.6,
+        "distanceType": "fixed",
+        "distanceText": "60 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Hardmoors",
+        "url": "https://www.hardmoors110.org.uk/hardmoors-60/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Shropshire Hills 50 Challenge",
+        "date": "2027-09-18",
+        "endDate": null,
+        "location": "Craven Arms, Shropshire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 55.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 55 km",
+        "distanceNote": "Organiser lists this as the longest option. The page gives both 18 September and 18–19 September.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/shropshire-hills-50-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Tour of the Ben 50K",
+        "date": "2027-09-18",
+        "endDate": null,
+        "location": "Kinlochleven to Fort William",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 63.0,
+        "distanceType": "fixed",
+        "distanceText": "63 km",
+        "distanceNote": "Part of Skyline Scotland by UTMB. 1,700 m of ascent, with a 12-hour maximum race time.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Skyline Scotland by UTMB",
+        "url": "https://skylinescotland.utmb.world/en/races/Tour-of-the-Ben-50K",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Ultra X England",
+        "date": "2027-09-18",
+        "endDate": "2027-09-19",
+        "location": "Peak District, England",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 110.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 110 km",
+        "distanceNote": "Dates from Ultra X's blog (18 to 19 September). Another source gives only September, so check the organiser's page.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra X",
+        "url": "https://ultra-x.co/",
+        "lastChecked": "2026-12-16"
+      },
+      {
+        "name": "Cheshire Ring Ultra 100 Mile",
+        "date": "2027-09-25",
+        "endDate": null,
+        "location": "Media City, Salford Quays",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 164.2,
+        "distanceType": "fixed",
+        "distanceText": "102 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£227–£229",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/cheshire-ring-ultra-100/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Chiltern 50 Challenge",
+        "date": "2027-09-25",
+        "endDate": null,
+        "location": "Henley-on-Thames, Oxfordshire",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 50.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/chiltern-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Wye Not Wander",
+        "date": "2027-09-26",
+        "endDate": null,
+        "location": "Near Wye, Kent",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser page doesn't describe the route.",
+        "distanceKm": 43.5,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 27 miles",
+        "distanceNote": "Start given only as a grid reference (TR050467). Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "Price not listed",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34450",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife Suffolk",
+        "date": "2027-10-09",
+        "endDate": null,
+        "location": "Suffolk coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 52.5,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 32.6-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Glasgow to Edinburgh Ultra",
+        "date": "2027-10-09",
+        "endDate": null,
+        "location": "Glasgow to Edinburgh",
+        "format": "Point-to-point",
+        "terrain": "Mixed",
+        "terrainNote": "Organiser describes canal towpath, tarmac and concrete and recommends road shoes.",
+        "distanceKm": 91.7,
+        "distanceType": "fixed",
+        "distanceText": "57 miles",
+        "distanceNote": "",
+        "participation": "Runners",
+        "price": "£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/glasgow-to-edinburgh-ultra/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Kent Downs 50 Challenge",
+        "date": "2027-10-09",
+        "endDate": null,
+        "location": "Maidstone, Kent",
+        "format": "Choice of distances",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's event list doesn't describe the route surface.",
+        "distanceKm": 50.0,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 km",
+        "distanceNote": "Organiser lists this as the longest option.",
+        "participation": "Walkers and runners",
+        "price": "Price not listed",
+        "source": "Ultra Challenge",
+        "url": "https://www.ultrachallenge.com/kent-downs-50-challenge/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Lakes in a Day",
+        "date": "2027-10-09",
+        "endDate": null,
+        "location": "Caldbeck to Cartmel, Cumbria",
+        "format": "Point-to-point",
+        "terrain": "Mountain",
+        "terrainNote": "",
+        "distanceKm": 80.5,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 50 miles",
+        "distanceNote": "A 23-mile half starts at Ambleside.",
+        "participation": "Runners",
+        "price": "£75–£165",
+        "source": "Time Out Outdoors",
+        "url": "https://www.timeoutdoors.com/events/lakes-in-a-day",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Autumn 100",
+        "date": "2027-10-16",
+        "endDate": "2027-10-17",
+        "location": "Ridgeway and Thames Path",
+        "format": "Other",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "Organiser doesn't name the start and finish on its race list.",
+        "participation": "Runners",
+        "price": "£225",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Gatliff Marathon",
+        "date": "2027-10-16",
+        "endDate": null,
+        "location": "Edenbridge, Kent",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 50.4,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 31.3 miles (50 km)",
+        "distanceNote": "Non-Long Distance Walkers Association event. Organiser page doesn't say whether runners can take part; tagged as walkers because it is an Long Distance Walkers Association walking event.",
+        "participation": "Walkers",
+        "price": "£25–£32",
+        "source": "Long Distance Walkers Association",
+        "url": "https://ldwa.org.uk/challenge_events/show_event.php?event_id=34553",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife North York Moors",
+        "date": "2027-10-23",
+        "endDate": null,
+        "location": "North York Moors coast",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 55.2,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 34.3-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Ultra England 50 Mile",
+        "date": "2027-10-23",
+        "endDate": null,
+        "location": "Keswick to Ulverston, Cumbria",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser describes the Cumbria Way route but not its surface.",
+        "distanceKm": 86.9,
+        "distanceType": "fixed",
+        "distanceText": "54 miles",
+        "distanceNote": "Branded as a 50-mile race; organiser's checkpoints run to about 54 miles.",
+        "participation": "Runners",
+        "price": "£137–£139",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/ultra-england-50/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Endurancelife Gower",
+        "date": "2027-11-06",
+        "endDate": null,
+        "location": "Gower, Swansea",
+        "format": "Choice of distances",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 55.2,
+        "distanceType": "variable",
+        "distanceText": "Choice of distances, including 34.3-mile ultra",
+        "distanceNote": "Organiser page lists only the ultra distance and ascent; venue is given at region level.",
+        "participation": "Runners",
+        "price": "Price not listed",
+        "source": "Endurancelife",
+        "url": "https://www.endurancelife.com/trail-ultra-marathons",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Wendover Woods 50",
+        "date": "2027-11-13",
+        "endDate": null,
+        "location": "Wendover Woods, Buckinghamshire",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 80.5,
+        "distanceType": "fixed",
+        "distanceText": "50 miles",
+        "distanceNote": "Five 10-mile loops.",
+        "participation": "Runners",
+        "price": "£118",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Greater Manchester 200",
+        "date": "2027-11-20",
+        "endDate": "2027-11-24",
+        "location": "Trafford Park, Manchester",
+        "format": "Loop",
+        "terrain": "Trail",
+        "terrainNote": "",
+        "distanceKm": 321.9,
+        "distanceType": "fixed",
+        "distanceText": "200 miles",
+        "distanceNote": "96-hour limit.",
+        "participation": "Runners",
+        "price": "£597–£599",
+        "source": "GB Ultras",
+        "url": "https://www.gbultras.com/greater-manchester-200-ultra/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Winter Downs 200",
+        "date": "2027-12-08",
+        "endDate": "2027-12-12",
+        "location": "South of England",
+        "format": "Loop",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 321.9,
+        "distanceType": "fixed",
+        "distanceText": "200 miles",
+        "distanceNote": "96-hour limit; start not named on the race list.",
+        "participation": "Runners",
+        "price": "£599",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "name": "Winter Downs 100",
+        "date": "2027-12-10",
+        "endDate": "2027-12-12",
+        "location": "South Downs",
+        "format": "Point-to-point",
+        "terrain": "Unconfirmed",
+        "terrainNote": "Organiser's race list doesn't describe the route surface.",
+        "distanceKm": 160.9,
+        "distanceType": "fixed",
+        "distanceText": "100 miles",
+        "distanceNote": "Organiser doesn't name the start and finish on its race list.",
+        "participation": "Runners",
+        "price": "£225",
+        "source": "Centurion Running",
+        "url": "https://centurionrunning.com/",
+        "lastChecked": "2026-12-15"
+      }
+    ];
+
+    const searchEl = document.getElementById("search");
+    const formatEl = document.getElementById("format");
+    const distanceEl = document.getElementById("distance");
+    const terrainEl = document.getElementById("terrain");
+    const participationEl = document.getElementById("participation");
+    const resultsEl = document.getElementById("results");
+    const countEl = document.getElementById("resultCount");
+
+    function matchesDistance(event, key) {
+      if (!key) return true;
+      if (key === "Varies") return event.distanceType === "variable";
+      if (key === "TBC") return event.distanceType === "tbc";
+      if (event.distanceKm === null) return false;
+      const b = BRACKETS[key];
+      return event.distanceKm >= b.min && event.distanceKm <= b.max;
+    }
+
+    function matchesFormat(event, key) {
+      return !key || event.format === key;
+    }
+
+    function matchesTerrain(event, key) {
+      return !key || event.terrain === key;
+    }
+
+    function terrainText(key) {
+      if (key === "Unconfirmed") return "not yet confirmed (check organiser)";
+      return key.toLowerCase() + (key === "Mixed" ? " (organiser to confirm)" : "");
+    }
+
+    function matchesSearch(event, term) {
+      if (!term) return true;
+      const haystack = (event.name + " " + event.location).toLowerCase();
+      return haystack.includes(term.toLowerCase());
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function distanceLabel(event) {
+      if (event.distanceKm === null) return event.distanceText;
+      const key = Object.keys(BRACKETS).find(k => matchesDistance(event, k));
+      return key ? BRACKETS[key].label : "";
+    }
+
+    function render() {
+      const term = searchEl.value.trim();
+      const fmt = formatEl.value;
+      const dist = distanceEl.value;
+
+      const filtered = EVENTS
+        .filter(e => matchesSearch(e, term))
+        .filter(e => matchesFormat(e, fmt))
+        .filter(e => matchesDistance(e, dist))
+        .filter(e => matchesTerrain(e, terrainEl.value))
+        .filter(e => !participationEl.value || e.participation === participationEl.value)
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      countEl.textContent = filtered.length + (filtered.length === 1 ? " event" : " events");
+
+      if (filtered.length === 0) {
+        resultsEl.innerHTML = '<div class="empty">No events match these filters. Try clearing one of them.</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = filtered.map(e => `
+        <div class="event">
+          <div class="when">${formatDate(e.date)}${e.endDate ? " to " + formatDate(e.endDate) : ""}</div>
+          <h3>${e.name}</h3>
+          <div class="details">
+            <span class="tag">${e.location}</span>
+            <span class="tag">${e.format}</span>
+            <span class="tag">${distanceLabel(e)}</span>
+            <span class="tag">Terrain: ${terrainText(e.terrain)}</span>
+            <span class="tag">Open to: ${e.participation.toLowerCase()}</span>
+            <span class="tag">${e.price}</span>
+          </div>
+          <div class="details" style="margin-top:0.4rem;">${e.distanceNote}</div>
+          <div class="source">Source: <a href="${e.url}" target="_blank" rel="noopener">${e.source}</a></div>
+        </div>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", render);
+    formatEl.addEventListener("change", render);
+    distanceEl.addEventListener("change", render);
+    terrainEl.addEventListener("change", render);
+    participationEl.addEventListener("change", render);
+    document.getElementById("clear").addEventListener("click", () => {
+      searchEl.value = "";
+      formatEl.value = "";
+      distanceEl.value = "";
+      terrainEl.value = "";
+      participationEl.value = "";
+      render();
+    });
+
+    render();
+  </script>
+
+</body>
+</html>
