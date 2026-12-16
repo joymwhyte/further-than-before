@@ -101,11 +101,46 @@
       font-size: 0.85rem;
     }
     .edge-bottom { height: 12px; background: var(--white); }
+  
+    /* Site navigation */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.75rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--sage-deep);
+    }
+    .site-nav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pale);
+    }
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] { color: var(--white); }
+    .site-nav a[aria-current="page"] { border-bottom: 2px solid var(--white); }
+    @media (max-width: 600px) {
+      .site-nav { gap: 0.5rem 1rem; }
+      .site-nav a { font-size: 0.75rem; }
+    }
   </style>
 </head>
 <body>
 
   <div class="edge"></div>
+
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="ultra-calendar.html">UK Races</a>
+    <a href="training-plans.html" aria-current="page">Training Plans</a>
+    <a href="support-groups.html">Support Groups</a>
+    <a href="books.html">Books</a>
+    <a href="podcasts.html">Podcasts</a>
+    <a href="kit.html">Kit</a>
+  </nav>
+
 
   <header>
     <h1>Training plans</h1>

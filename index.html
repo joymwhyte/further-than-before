@@ -241,13 +241,38 @@
       nav { gap: 0.5rem 1rem; }
       nav a { font-size: 0.75rem; }
     }
+  
+    /* Site navigation */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.75rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--sage-deep);
+    }
+    .site-nav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pale);
+    }
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] { color: var(--white); }
+    .site-nav a[aria-current="page"] { border-bottom: 2px solid var(--white); }
+    @media (max-width: 600px) {
+      .site-nav { gap: 0.5rem 1rem; }
+      .site-nav a { font-size: 0.75rem; }
+    }
   </style>
 </head>
 <body>
 
   <div class="edge"></div>
 
-  <nav>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
     <a href="ultra-calendar.html">UK Races</a>
     <a href="training-plans.html">Training Plans</a>
     <a href="support-groups.html">Support Groups</a>
@@ -256,7 +281,8 @@
     <a href="kit.html">Kit</a>
   </nav>
 
-  <header class="hero">
+
+<header class="hero">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="further than before logo">
       <defs>
         <path id="range" d="M 140 220 C 180 200 220 186 250 178 C 275 190 300 205 330 196 C 360 186 375 158 390 150 C 415 170 440 190 470 194 C 500 198 520 180 540 172 C 575 190 610 210 662 220 Z"/>
