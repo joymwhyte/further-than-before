@@ -258,7 +258,7 @@
   </main>
 
   <footer>
-    <p>further than before</p>
+    <p>further than before · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@furtherthanbefore.co.uk">hello@furtherthanbefore.co.uk</a></p>
   </footer>
 
   <div class="edge-bottom"></div>
@@ -606,6 +606,16 @@
         year: 2010,
         synopsis: "A Cicerone guide to the Hadrian's Wall Path National Trail, with a separate map booklet. (From listing)",
         categories: ["Running Guides (Maps and Atlases)"]
+      },
+      {
+        title: "Running Wild",
+        subtitle: "Inspirational Trails from Around the World, with a foreword by Dean Karnazes",
+        author: "Julie Freeman",
+        year: null,
+        synopsis: "A collection of inspirational trails from around the world, with a foreword by ultra runner Dean Karnazes. (From listing)",
+        amazonUrl: "https://www.amazon.co.uk/dp/0500295611",
+        bookshopUrl: "https://uk.bookshop.org/p/books/running-wild-inspirational-trails-from-around-the-world-with-a-foreword-by-dean-karnazes-julie-freeman/c2f24a051ae7a034",
+        categories: ["Worldwide running challenges"]
       }
     ];
 
@@ -620,6 +630,7 @@
     }
 
     function bookshopLink(book) {
+      if (book.bookshopUrl) return book.bookshopUrl;
       return "https://bookshop.org/search?keywords=" + encodeURIComponent(book.title + " " + book.author);
     }
 
